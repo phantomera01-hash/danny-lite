@@ -1,0 +1,39 @@
+# Danny Lite config — trimmed from upstream
+# configs/openjarvis/examples/chat-simple.toml
+# Changes vs upstream chat-simple:
+#   qwen3.5:4b (2.5 GB file) -> qwen3:1.7b (1.4 GB file, ollama.com/library/qwen3)
+#   + telemetry / traces / learning explicitly OFF (upstream default config
+#     had telemetry + traces ON and a GLM-4.7-Flash / vLLM / 8x A100 setup)
+#   + num_ctx 2048 (small KV cache = less RAM)
+# Copy to ~/.openjarvis/config.toml if you also install full OpenJarvis,
+# or keep it here — danny_lite.py reads it with --config.
+
+[engine]
+default = "ollama"
+
+[engine.ollama]
+host = "http://localhost:11434"
+
+[intelligence]
+default_model = "qwen3:1.7b"
+# fallback_model = "qwen3:0.6b"   # 523 MB file, ~1.0 GB total — use if RAM is tight
+# DO NOT use qwen3:4b here — 2.5 GB file alone breaks the 2.5 GB target.
+temperature = 0.2
+max_tokens = 512
+num_ctx = 2048
+
+[agent]
+default_agent = "simple"   # single-turn, no tools — upstream agents/simple.py
+
+[telemetry]
+enabled = false
+
+[traces]
+enabled = false
+
+[learning]
+enabled = false
+
+[server]
+host = "127.0.0.1"
+port = 8000
